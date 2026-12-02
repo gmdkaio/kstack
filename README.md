@@ -40,6 +40,16 @@ If a repo uses both tools, keep the `## kstack` block in `AGENTS.md` and put `@A
 
 In Claude Code, `setup` adds permission rules that ask before `git commit`, `git push` and `gh pr`. They match the command text, so a variant such as `git -C . commit` is not caught. They are a guardrail, not a block. In Antigravity, command approvals are handled by Antigravity's own Settings and the outward-actions rule.
 
+## Benchmark
+
+Pilot evals on headless Claude Code (`claude-sonnet-5-5`, pre-registered metrics, blind diff judge, n = 2 chains per arm):
+
+- **Cross-session context (24-file repo, 4 fresh sessions):** `kstack` passed 14/14 checks on both chains, kept `docs/handoff.md` updated in 8/8 sessions, and finished in fewer turns (43 and 51, vs 60 and 69 for plain Claude Code). Plain Claude Code missed deferred specs from earlier sessions (0/2).
+- **Leaner code:** in blind review of the final diffs, `kstack` had the lowest code-excess scores across all arms (0 and 1, vs 3 and 4 for plain Claude Code and 3 and 3 for a bare handoff prompt).
+- **Larger repos (148-file repo, 3 fresh sessions):** `kstack` updated `docs/handoff.md` in 6/6 sessions at the same total cost as plain Claude Code ($0.46 per chain). On a cold cross-module bugfix with no prior docs or memory, `handoff.md` cut cost by about 16% ($0.14 vs $0.16) and turns by about 34% (9.5 vs 14.5).
+
+Because the handoff loop and core principles live directly in the always-on hook and rules, they run automatically in every session without needing to invoke skills manually.
+
 ## License
 
 MIT.
