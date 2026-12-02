@@ -11,7 +11,7 @@ Project instructions (`AGENTS.md`, `GEMINI.md`, or `CLAUDE.md`) win over any kst
 When a project has no `## kstack` section in its instructions, use these defaults:
 - `commits`: lowercase, short, say what changed, no trailers. Ask before every commit.
 - `branches`: `feature` (only a new feature gets its own `feat/<short-name>` branch; fixes, tweaks, docs, and refactors commit on the current branch).
-- `docs`: only update `handoff.md`, `log.md`, and `decisoes/` when the project sets `docs:` or already has them. Run `setup` when a project needs its own docs skeleton or overrides.
+- `docs`: when the project sets `docs:` or already has `docs/handoff.md`, read `handoff.md` at session start. Before finishing, rewrite `handoff.md` (state, next in order, loose ends), append one dated line to `log.md`, and record non-obvious decisions in `decisoes/` with why. Run `setup` when a project needs its own docs skeleton or overrides.
 
 ## Always-on principles
 
