@@ -1,6 +1,6 @@
 {
   "name": "kstack",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "description": "A small workflow stack. An entry skill routes each task, and other skills handle review, commit and close-out.",
   "author": {
     "name": "kaio",
@@ -24,6 +24,7 @@
     "./skills/shape",
     "./skills/verify-create",
     "./skills/verify-maintain",
+    "./skills/cleanup",
     "./skills/principle-honest",
     "./skills/principle-lean",
     "./skills/principle-prove-it",

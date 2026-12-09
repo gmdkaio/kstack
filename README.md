@@ -8,6 +8,7 @@ A small workflow stack for Claude Code and Antigravity, inspired by Lauren Tan's
 - `setup`: once per project. Permission rules (Claude Code), docs skeleton, and the `AGENTS.md` / `CLAUDE.md` pointer.
 - `blindspots`: what an expert in the task would ask, what scope is missing, what they would notice first.
 - `shape`: for a new project or a rough idea. Interviews you in rounds with a recommended answer for each question, settles scope and stack, writes a one-page `design.md` and builds nothing until you approve it. Inspired by superpowers' brainstorming and the grill-me skills.
+- `cleanup`: a behavior-preserving pass over existing code. Folds implicit state into explicit state, gives every resource an owner, removes fallbacks nothing produces, fixes stale comments. It snapshots the app before and after and diffs the two, and fixes bugs it finds in separate commits.
 - `verify-create`, `verify-maintain`: build a project's own verify skill that drives the real app in a browser (two widths, console and network errors, empty and error states, keyboard basics), with a feature map, and keep it honest. Needs a browser driver such as Playwright.
 - `reviewer`: an agent that reviews one finished commit, only for a new feature or a shared signature change. It gives feedback with its reasoning plus any bug or excess it can reproduce, applies no fixes, and the builder works through the report.
 - principles: honest, lean, prove-it, outward-actions, prose, delegate.

@@ -27,6 +27,7 @@ When a project has no `## kstack` section in its instructions, use these default
 ### Lean
 - Do what was asked, verified, and nothing around it. Subtract before you add.
 - No speculative validators, guards, retries, or fallbacks beyond what the spec demands. Validate at the edges, trust the inside.
+- Excess that is already in the code is removed with the `cleanup` skill.
 - If a required value is missing, fail loudly.
 - No abstraction until it has two real users. No option nobody asked to vary.
 - No new dependency when the stdlib or framework already covers it.

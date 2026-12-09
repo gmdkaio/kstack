@@ -17,5 +17,6 @@ do what was asked, verified, and nothing around it. every line traces to the req
 - no comments that say what the code does or defend a choice. later agents read a comment as fact and build on it. a comment is only for a why the code can't show, stated as a fact.
 - no CI, linters or tooling unless asked.
 - before finishing, list what was added beyond the request and delete what isn't needed.
+- excess that is already in the code is removed with `cleanup`.
 
 a project can sharpen any of these in its own `AGENTS.md`, `GEMINI.md`, or `CLAUDE.md`.
